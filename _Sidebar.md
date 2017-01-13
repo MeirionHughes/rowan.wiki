@@ -1,16 +1,14 @@
-[**Home**][home]
 
-**Basic Usage**
-* [Handlers][handlers]
-* [Chains][chains]
+* [Home][home]
+* [Handlers and Error Handlers][handlers]
+
 
 **Advanced Usage**
-* [Path Matching][pathmatching]
+* [Pattern Matching][patternmatching]
 * [Context Methods][contextmethods]
 
 [home]: https://github.com/MeirionHughes/rowen/wiki/Home
 [handlers]: https://github.com/MeirionHughes/rowan/wiki/Handlers
-[chains]: https://github.com/MeirionHughes/rowen/wiki/Chains
-[pathmatching]: https://github.com/MeirionHughes/rowen/wiki/PathMatching
-[contextmethods]: https://github.com/MeirionHughes/rowen/wiki/ContextTermination
+[patternmatching]: https://github.com/MeirionHughes/rowen/wiki/PatternMatching
+[contextmethods]: https://github.com/MeirionHughes/rowen/wiki/ContextMethods
 
