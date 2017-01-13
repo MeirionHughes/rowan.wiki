@@ -46,3 +46,7 @@ app.use((_,err)=>true, (_,err)=>"unreachable"));
 app.use((_)=>console.log("onward!");
 ```
 
+you can also throw exceptions and the system will catch and propagate through to the error handlers.  
+app.use((_)=> throw Error("oops"));
+
+
