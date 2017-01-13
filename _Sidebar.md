@@ -8,9 +8,9 @@
 * [Path Matching][pathmatching]
 * [Context Methods][contextmethods]
 
-[home]: https://github.com/rowen/wiki/Home
-[handlers]: https://github.com/rowen/wiki/Handlers
-[chains]: https://github.com/rowen/wiki/Chains
-[pathmatching]: https://github.com/rowen/wiki/PathMatching
-[contextmethods]: https://github.com/rowen/wiki/ContextTermination
+[home]: https://github.com/MeirionHughes/rowen/wiki/Home
+[handlers]: https://github.com/MeirionHughes/rowen/wiki/Handlers
+[chains]: https://github.com/MeirionHughes/rowen/wiki/Chains
+[pathmatching]: https://github.com/MeirionHughes/rowen/wiki/PathMatching
+[contextmethods]: https://github.com/MeirionHughes/rowen/wiki/ContextTermination
 
