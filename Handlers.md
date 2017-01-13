@@ -4,7 +4,6 @@ A *Handler* is a *single*-parameter function that returns either
 
 while a *ErrorHandler* is *two*-parameter function.  
 
-## Return values
 
 a handler that returns nothing will result in the next middleware handler to be called. 
 ```
