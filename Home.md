@@ -4,4 +4,22 @@
 
 Rowan is a lightweight task chaining library, that can be used to create a middleware-based context processing system. 
 
+Creating a Rowan app is simple: 
+
+```
+const Rowan = require('rowan').Rowan;
+const app = new Rowan();
+
+app.use((ctx)=>{
+  ctx.name = ctx.name.toUpperCase();
+});
+
+app.use((ctx)=>{
+  console.log(ctx.name);
+});
+
+app.process({name:"john doe"});
+```
+
+
 
