@@ -1,6 +1,6 @@
 
 * [**Home**][home]
-* [**Handlers and Error Handlers**][handlers]
+* [**Handlers**][handlers]
 * [**Advanced Usage**][patternmatching]
 
 [home]: https://github.com/MeirionHughes/rowen/wiki/Home
