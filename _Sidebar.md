@@ -1,11 +1,7 @@
 
-* [Home][home]
-* [Handlers and Error Handlers][handlers]
-
-
-**Advanced Usage**
-* [Pattern Matching][patternmatching]
-* [Context Methods][contextmethods]
+* [**Home**][home]
+* [**Handlers and Error Handlers**][handlers]
+* [**Advanced Usage**][patternmatching]
 
 [home]: https://github.com/MeirionHughes/rowen/wiki/Home
 [handlers]: https://github.com/MeirionHughes/rowan/wiki/Handlers
