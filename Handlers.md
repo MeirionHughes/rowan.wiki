@@ -1,10 +1,14 @@
-A *Handler* is a *single*-parameter function that returns either
+A Handler is either a *TaskHandler* or an *ErrorHandler* or a *Processor*
+A *TaskHandler* is a *single*-parameter function that returns either
 * sync: `void | boolean | Error` or
 * async: `Promise<void | boolean | Error>`,
 
-while a *ErrorHandler* is *two*-parameter function.  
+A *ErrorHandler* is *two*-parameter function that will only be called if there has been an error thrown or returned. 
 
-a handler that returns nothing will result in the next middleware handler to be called. 
+A *Processor* is a object containing a method `process`
+
+
+A handler that returns nothing will result in the next middleware handler to be called. 
 ```js
 function (ctx){ }
 ```
