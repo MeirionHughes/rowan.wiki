@@ -5,7 +5,7 @@ A Handler is either a *TaskHandler* or an *ErrorHandler* or a *Processor*
   * sync: `void | boolean | Error` or
   * async: `Promise<void | boolean | Error>`,
 
-* A *ErrorHandler* is *two*-parameter function that will only be called if there has been an error thrown or returned. 
+* A *ErrorHandler* is *two*-parameter TaskHandler that will only be called if there has been an error thrown or returned. 
 
 * A *Processor* is a object containing a method `process` that will be called with or without an error
 
