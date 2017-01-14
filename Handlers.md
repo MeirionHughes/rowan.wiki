@@ -13,12 +13,12 @@ A Handler is either a *TaskHandler* or an *ErrorHandler* or a *Processor*
 
 A handler that returns nothing will have no effect to the execution sequence
 ```js
-function (ctx){ }
+app.use((ctx)=>{});
 ```
 
 declaring an async function (or returning a promise) will be correctly awaited until resolved. 
 ```js
-async function (ctx){ }
+app.use(async (ctx)=>{await new Promise(r => setTimeout(r, 1000));});
 ```
 
 using a list of handlers creates a _chain_
@@ -39,9 +39,23 @@ app.use((_)=>{}, (_)=>false);
 app.use((_)=>console.log("unreachable");
 ```
 
-returning anything other than a boolean or Promise -_or a Promise that resolves to anything other than a boolean_- is considered to be an error. When an error has been raised, only error handlers will be called from that point on. 
+any value, other than boolean, returned by a handler is considered to be an error. 
+```js
+app.use((_)=>"error");
+```
+
+When an error has been raised, only ErrorHandlers will be called, while TaskHandlers ignored.  
 ```js
 app.use((_)=>"error", (_)=>"skipped"), (_, err)=>console.log("error", err);
+```
+
+However, processors  will be called regardless of whether there is an error. 
+```js
+app.use({
+  process: (err, ctx) => {
+    console.log((err == undefined) ? err : ctx);
+  }
+});
 ```
 
 returning `true` within an error handler clears the error and returns execution to normal handlers. 
@@ -52,9 +66,20 @@ app.use((_,err)=>true, (_,err)=>"unreachable"));
 app.use((_)=>console.log("onward!");
 ```
 
-you can also throw exceptions and the system will catch and propagate through to the error handlers.  
+the executor will catch exceptions and propagate them through error handlers. 
 ```js
 app.use((_)=> throw Error("oops"));
+app.use((_,err)=>console.log(err.message));
 ```
 
-
+you can call the executor manually via the static `Rowen.execute` function
+```js
+app.use({
+  process: async function (err, ctx) {
+    let ctx2 = { foo: ctx.bar };
+    return await Rowan.execute(undefined, ctx2, [
+      (x) => { console.log(x.foo); },
+    ]);
+  }
+});
+```
