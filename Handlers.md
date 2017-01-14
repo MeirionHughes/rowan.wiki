@@ -11,7 +11,7 @@ A Handler is either a *TaskHandler* or an *ErrorHandler* or a *Processor*
 
 #Examples
 
-A handler that returns nothing will 
+A handler that returns nothing will have no effect to the execution sequence
 ```js
 function (ctx){ }
 ```
