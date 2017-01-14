@@ -6,7 +6,7 @@ Rowan is a lightweight task chaining library, that can be used to create a middl
 
 Creating a Rowan app is simple: 
 
-```
+```js
 const Rowan = require('rowan').Rowan;
 const app = new Rowan();
 
@@ -20,6 +20,5 @@ app.use((ctx)=>{
 
 app.process({name:"john doe"});
 ```
-
 
 
