@@ -1,7 +1,7 @@
 Express-like path matching (and parameter extraction) can be achieved by using [path-to-regexp](https://www.npmjs.com/package/path-to-regexp) and a simple helper:
 
 ```js
-const Rowan = require('rowen').Rowan;
+const Rowan = require('rowan').Rowan;
 const pathToRegexp = require('path-to-regexp');
 
 class App extends Rowan {
