@@ -4,30 +4,29 @@ One place where this difference is most noticeable is with routes. It is possibl
 
 ```js
 class Context {
-  constructor(path) {
-    this.path = path;
+  constructor(req) {
+    this.req = req;
   }
-  async send(value) {
-    // await something
-    console.log(value);
-    return false; // or error 
+  async send(something) {
+    console.log(something);
+    return false;
   }
 }
 ```
 
-then with, for instance, [route handlers](https://github.com/MeirionHughes/rowan/wiki/Pattern-Matching) you can do
+then with, for instance, a [route handlers](https://github.com/MeirionHughes/rowan/wiki/Pattern-Matching) App you can do
 
 ```js
+const app = new App();
+
 app.get("/foo", async (ctx) => {
   return await ctx.send("Hello");
 });
 
-app.get("/bar", async (ctx) => {
-  return await ctx.send("World");
-});
+app.get("/bar", (ctx) => ctx.send("World"));
 
-app.process(new Context("/foo"));
-app.process(new Context("/bar"));
+app.process(new Context({method: "GET", path:"/foo"}));
+app.process(new Context({method: "GET", path:"/bar"}));
 ```
 
 > Hello <br>
