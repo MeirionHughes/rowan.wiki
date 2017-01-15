@@ -7,9 +7,10 @@ class Context {
   constructor(req) {
     this.req = req;
   }
-  async send(something) {
-    console.log(something);
-    return false;
+  async send(value) {
+    // await something
+    console.log(value);
+    return false; // or error 
   }
 }
 ```
