@@ -29,7 +29,7 @@ class App extends Rowan {
     };
 
     this.use(function (ctx) {
-      return Rowan.chain(undefined, ctx, [methodHandler, handler, ...handlers]);
+      return Rowan.execute(undefined, ctx, [methodHandler, handler, ...handlers]);
     });
   }
 }
