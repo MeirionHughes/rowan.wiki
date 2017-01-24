@@ -77,7 +77,7 @@ app.use((_)=>"error", (_)=>"skipped"), (_, err)=>console.log("error", err);
 However, processors  will be called regardless of whether there is an error. 
 ```js
 app.use({
-  process: (err, ctx) => {
+  process: (ctx, err) => {
     console.log((err == undefined) ? err : ctx);
   }
 });
@@ -102,7 +102,7 @@ you can call the executor manually via the static `Rowen.execute` function
 app.use({
   process: async function (err, ctx) {
     let ctx2 = { foo: ctx.bar };
-    return await Rowan.execute(undefined, ctx2, [
+    return await Rowan.execute(ctx2, undefined, [
       (x) => { console.log(x.foo); },
     ]);
   }
