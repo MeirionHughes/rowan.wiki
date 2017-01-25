@@ -100,7 +100,7 @@ app.use((_,err)=>console.log(err.message));
 you can call the executor manually via the static `Rowen.execute` function
 ```js
 app.use({
-  process: async function (err, ctx) {
+  process: async function (ctx, err) {
     let ctx2 = { foo: ctx.bar };
     return await Rowan.execute(ctx2, undefined, [
       (x) => { console.log(x.foo); },
