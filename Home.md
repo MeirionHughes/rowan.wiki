@@ -109,4 +109,18 @@ app.use({
 });
 ```
 
+an error that remains unhandled through the chain will be thrown at the end. 
+```js
+app.use(()=>throw Error("catch me"));
+
+try {
+  await app.process({});
+}catch(err){
+  console.log(err);
+}
+```
+
+
+
+
 
