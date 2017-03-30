@@ -1,10 +1,10 @@
 ![584023-200](https://cloud.githubusercontent.com/assets/3584509/21929203/1ffa1db6-d987-11e6-8e07-77a6131097af.png)
 
-#Introduction
+# Introduction
 
 Rowan is a lightweight task chaining library, that can be used to create a middleware-based context processing system. 
 
-#Getting Started
+# Getting Started
 
 Creating a Rowan app is simple: 
 
@@ -120,6 +120,10 @@ try {
 }
 ```
 
+an alternative to returning false to terminate the middleware / chains is to set a `_done` variable on the context: 
+```js
+app.use((ctx)=>ctx._done=true);
+```
 
 
 
