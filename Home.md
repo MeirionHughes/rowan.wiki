@@ -120,9 +120,9 @@ try {
 }
 ```
 
-an alternative to returning false to terminate the middleware / chains is to set a `_done` variable on the context: 
+an alternative to returning false to terminate the middleware / chains is to set a `$done` variable on the context: 
 ```js
-app.use((ctx)=>ctx._done=true);
+app.use((ctx)=>ctx.$done=true);
 ```
 
 
