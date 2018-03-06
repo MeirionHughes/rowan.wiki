@@ -109,6 +109,15 @@ app.use({
 });
 ```
 
+you can nest Rowan instances. Again, if the last handler in `sub` returns false, then the parent (`app`) will terminate. 
+
+```js
+let sub = new Rowan();
+sub.use((_)=>false);
+app.use(sub);
+app.use((_)=>console.log("unreachable");
+```
+
 an error that remains unhandled through the chain will be thrown at the end. 
 ```js
 app.use(()=>throw Error("catch me"));
