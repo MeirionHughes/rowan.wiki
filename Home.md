@@ -133,6 +133,7 @@ an alternative to returning false to terminate the middleware / chains is to set
 ```js
 app.use((ctx)=>ctx.$done=true);
 ```
+Which is useful for forcing processing to terminate in highly nested routers
 
 
 
